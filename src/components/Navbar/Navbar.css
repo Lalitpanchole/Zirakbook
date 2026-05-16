@@ -1,0 +1,340 @@
+.navbar {
+    height: 70px;
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    position: sticky;
+    top: 0;
+    z-index: 900;
+}
+
+.navbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.toggle-btn {
+    color: var(--text-muted);
+}
+
+.navbar-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--text-main);
+    display: none;
+}
+
+@media (min-width: 768px) {
+    .navbar-title {
+        display: block;
+    }
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.icon-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: all 0.2s;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.icon-btn:hover {
+    background-color: #f1f5f9;
+    color: var(--text-main);
+}
+
+.icon-btn-outlined {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.05);
+    transition: all 0.2s;
+}
+
+.icon-btn-outlined:hover {
+    background: rgba(16, 185, 129, 0.1);
+    transform: translateY(-1px);
+}
+
+.divider {
+    width: 1px;
+    height: 24px;
+    background-color: var(--border);
+    margin: 0 0.5rem;
+}
+
+.notification-btn {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 8px;
+    height: 8px;
+    background-color: var(--danger);
+    border-radius: 50%;
+    border: 1px solid #ffffff;
+}
+
+/* Profile Section */
+.user-profile-container {
+    position: relative;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    padding: 0.25rem 0.5rem;
+    border-radius: 8px;
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.user-profile:hover {
+    background: #f8fafc;
+}
+
+.avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    border: 2px solid #a3e635;
+    /* Green border */
+    background-color: #f1f5f9;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.user-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+.lang-text {
+    display: none;
+}
+
+@media (min-width: 640px) {
+    .lang-text {
+        display: inline;
+    }
+}
+
+/* Dropdown */
+.profile-dropdown {
+    position: absolute;
+    top: 120%;
+    /* Moved down slightly to not overlap */
+    right: 0;
+    width: 200px;
+    /* Slightly wider */
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    padding: 0.5rem;
+    z-index: 1000;
+    animation: slideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top right;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.dropdown-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    font-size: 0.9rem;
+    color: var(--text-main);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+}
+
+.dropdown-item:hover {
+    background-color: #f8fafc;
+    color: #5286f5;
+}
+
+.dropdown-divider {
+    height: 1px;
+    background-color: var(--border);
+    margin: 0.25rem 0.5rem;
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-danger:hover {
+    background-color: #fef2f2;
+}
+
+/* ============================
+   RESPONSIVE STYLES
+   ============================ */
+
+/* Tablet & Smaller (Max-width: 991px) */
+@media (max-width: 991.98px) {
+    .navbar {
+        height: 64px;
+        padding: 0 1rem;
+    }
+}
+
+/* Mobile (Max-width: 640px) */
+@media (max-width: 640.98px) {
+    .navbar {
+        height: 60px;
+        padding: 0 0.75rem;
+    }
+
+    .navbar-left,
+    .navbar-right {
+        gap: 0.5rem;
+    }
+
+    /* Hide user name and just show avatar on mobile to save space */
+    .user-info {
+        display: none;
+    }
+
+    .user-profile {
+        padding: 0;
+        margin-left: 0;
+        gap: 0;
+    }
+
+    .avatar {
+        width: 32px;
+        height: 32px;
+        border-width: 1px;
+    }
+
+    /* Adjust dropdown position for mobile */
+    .profile-dropdown {
+        width: 180px;
+        right: -10px;
+        /* Slight offset to keep it on screen */
+        top: 140%;
+    }
+
+    /* Make touch targets slightly larger for usability despite compact view */
+    .icon-btn {
+        padding: 0.4rem;
+    }
+}
+
+.rotate-180 {
+    transform: rotate(180deg);
+}
+
+
+/* Language Dropdown Styles */
+.lang-selector-container {
+    position: relative;
+}
+
+.lang-dropdown {
+    position: absolute;
+    top: calc(100% + 15px);
+    right: 0;
+    width: 170px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+    border: 1px solid #f1f5f9;
+    padding: 0.5rem;
+    z-index: 1000;
+    animation: slideUp 0.2s ease-out;
+    transform-origin: top right;
+}
+
+.lang-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.75rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #475569;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.lang-item:hover {
+    background: #f8fafc;
+    color: #5286f5;
+}
+
+.lang-item.active {
+    background: #eff6ff;
+    color: #3b82f6;
+}
+
+.lang-flag-name {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.lang-flag {
+    font-size: 1.1rem;
+    width: 20px;
+    display: inline-block;
+    text-align: center;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
